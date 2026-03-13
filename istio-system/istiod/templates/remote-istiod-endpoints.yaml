@@ -1,0 +1,3 @@
+---
+# Source: istiod/templates/remote-istiod-endpoints.yaml
+# This file is only used for remote `istiod` installs.

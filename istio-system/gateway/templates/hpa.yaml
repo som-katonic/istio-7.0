@@ -1,0 +1,33 @@
+---
+# Source: gateway/templates/hpa.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: istio-ingressgateway
+  namespace: istio-system
+  labels:
+    app.kubernetes.io/name: istio-ingressgateway
+    app.kubernetes.io/managed-by: "Helm"
+    app.kubernetes.io/instance: "istio-ingressgateway"
+    app.kubernetes.io/part-of: "istio"
+    app.kubernetes.io/version: "1.26.0"
+    helm.sh/chart: gateway-1.26.0
+    app: istio-ingressgateway
+    istio: ingressgateway
+    "istio.io/dataplane-mode": "none"
+  annotations:
+    {}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: istio-ingressgateway
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          averageUtilization: 80
+          type: Utilization
